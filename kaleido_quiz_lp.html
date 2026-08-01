@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="robots" content="noindex,nofollow">
+<title>絶版玩具 買取診断 | かれいどスコープ</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f5ead4;
+    --bg2: #fffdf7;
+    --red: #c0392b;
+    --red-dark: #96281b;
+    --brown: #7a4e2d;
+    --cream: #fff8ee;
+    --text: #2d1a0e;
+    --muted: #8a6a4a;
+    --line-green: #06C755;
+    --gold: #c8922a;
+    --radius: 10px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho', '游明朝', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* トップバー */
+  .topbar {
+    width: 100%;
+    background: var(--red);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.08em;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  /* ヘッダー */
+  .header {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px 20px 16px;
+    text-align: center;
+    border-bottom: 1px solid #ddd0b8;
+  }
+
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .header-title span {
+    color: var(--red);
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  /* プログレス */
+  .progress-wrap {
+    width: 100%;
+    max-width: 480px;
+    padding: 14px 20px 0;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 5px;
+    background: #ddd0b8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* カード */
+  .card {
+    width: calc(100% - 32px);
+    max-width: 448px;
+    margin: 16px 16px;
+    background: var(--bg2);
+    border: 1px solid #ddd0b8;
+    border-radius: var(--radius);
+    padding: 24px 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .question-num {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #fff;
+    background: var(--red);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .question-text {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  /* 選択肢 */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .option-btn {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1.5px solid #c8b090;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .option-btn:active {
+    background: #f5dfc0;
+    border-color: var(--red);
+  }
+
+  .option-btn .arrow {
+    margin-left: auto;
+    color: var(--red);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* 結果画面 */
+  .result-card {
+    width: calc(100% - 32px);
+    max-width: 448px;
+    margin: 16px 16px 0;
+    text-align: center;
+  }
+
+  .result-header {
+    background: var(--red);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 20px 20px 18px;
+  }
+
+  .result-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .result-title {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .result-title span {
+    font-size: 26px;
+    display: block;
+    color: #ffe08a;
+  }
+
+  .result-body {
+    background: var(--bg2);
+    border: 1px solid #ddd0b8;
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .result-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .result-list {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .result-list-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 7px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .result-item:last-child { margin-bottom: 0; }
+
+  .result-item::before {
+    content: '✓';
+    color: var(--red);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* LINEボタン */
+  .line-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 16px;
+    background: var(--line-green);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    transition: opacity 0.15s;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 12px rgba(6,199,85,0.3);
+  }
+
+  .line-btn:active { opacity: 0.85; }
+
+  .line-btn .btn-sub {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.9;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .line-btn-wrap {
+    margin-bottom: 10px;
+  }
+
+  .note {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  /* フッター */
+  .footer {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 20px 40px;
+    text-align: center;
+    border-top: 1px solid #ddd0b8;
+    margin-top: 24px;
+  }
+
+  .footer-brand {
+    font-size: 14px;
+    color: var(--brown);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  /* アニメーション */
+  .slide-in {
+    animation: slideIn 0.22s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">＼ お盆の帰省前にチェック ／</div>
+
+<div class="header">
+  <div class="brand">東京で27年続く絶版玩具専門店 ｜ かれいどスコープ</div>
+  <div class="header-title"><span>絶版玩具</span>買取<br>かんたん診断</div>
+  <div class="header-sub">5問でわかる、あなたのおもちゃの査定価値</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="progressText">Q1 / 5</span>
+    <span id="progressPct">20%</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+  </div>
+</div>
+
+<!-- Q1 -->
+<div class="card slide-in" id="q1">
+  <div class="question-num">QUESTION 01</div>
+  <div class="question-text">ご自宅に古いおもちゃは眠っていますか？</div>
+  <div class="options">
+    <button class="option-btn" onclick="next('q1','q2')">ある <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q1','q2')">あるかもしれない <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q1','q2')">わからない <span class="arrow">▶</span></button>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="card hidden" id="q2">
+  <div class="question-num">QUESTION 02</div>
+  <div class="question-text">どんなおもちゃですか？</div>
+  <div class="options">
+    <button class="option-btn" onclick="next('q2','q3')">ソフビ人形 <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q2','q3')">超合金・ロボット <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q2','q3')">プラモデル <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q2','q3')">その他 <span class="arrow">▶</span></button>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="card hidden" id="q3">
+  <div class="question-num">QUESTION 03</div>
+  <div class="question-text">いつ頃のおもちゃですか？</div>
+  <div class="options">
+    <button class="option-btn" onclick="next('q3','q4')">昭和40〜50年代 <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q3','q4')">昭和60年代〜平成初期 <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q3','q4')">わからない <span class="arrow">▶</span></button>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="card hidden" id="q4">
+  <div class="question-num">QUESTION 04</div>
+  <div class="question-text">おもちゃの状態はどうですか？</div>
+  <div class="options">
+    <button class="option-btn" onclick="next('q4','q5')">箱あり <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q4','q5')">箱なし <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q4','q5')">汚れや傷あり <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q4','q5')">わからない <span class="arrow">▶</span></button>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="card hidden" id="q5">
+  <div class="question-num">QUESTION 05</div>
+  <div class="question-text">売ることを考えたことはありますか？</div>
+  <div class="options">
+    <button class="option-btn" onclick="next('q5','result')">ある <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q5','result')">ない <span class="arrow">▶</span></button>
+    <button class="option-btn" onclick="next('q5','result')">考えたことがなかった <span class="arrow">▶</span></button>
+  </div>
+</div>
+
+<!-- 結果 -->
+<div class="result-card hidden" id="result">
+  <div class="result-header">
+    <div class="result-badge">診断結果</div>
+    <div class="result-title">
+      そのおもちゃ、
+      <span>査定対象の可能性大です。</span>
+    </div>
+  </div>
+  <div class="result-body">
+    <div class="result-sub">「売れないだろう」と思われていたものが<br>数万〜数十万円になるケースも。<br>27年間で数千点を見てきた専門店が直接査定します。</div>
+    <div class="result-list">
+      <div class="result-list-title">かれいどスコープの査定</div>
+      <div class="result-item">箱なし・汚れありでも査定OK</div>
+      <div class="result-item">写真を送るだけ、来店不要</div>
+      <div class="result-item">査定料は完全無料</div>
+      <div class="result-item">東京・実店舗27年の専門店が直接対応</div>
+    </div>
+    <div class="line-btn-wrap">
+      <a class="line-btn" href="https://kaleidotoy.com/spl/cl2xsm10/">
+        💬 詳しくはこちらのページへ
+        <span class="btn-sub">査定の詳細・お申し込みはこちら</span>
+      </a>
+    </div>
+    <div class="note">査定後の売却は任意です。押し売りは一切ありません。</div>
+  </div>
+</div>
+
+<div class="footer" id="footer">
+  <div class="footer-brand">かれいどスコープ</div>
+  <div class="footer-note">東京都板橋区 ｜ 絶版玩具専門買取 ｜ 1999年創業</div>
+</div>
+
+<script>
+  const steps = ['q1','q2','q3','q4','q5','result'];
+  const totalQ = 5;
+
+  function next(current, nextId) {
+    document.getElementById(current).classList.add('hidden');
+    const nextEl = document.getElementById(nextId);
+    nextEl.classList.remove('hidden');
+    nextEl.classList.add('slide-in');
+
+    if (nextId === 'result') {
+      document.querySelector('.progress-wrap').classList.add('hidden');
+    } else {
+      const idx = steps.indexOf(nextId);
+      const pct = Math.round((idx / totalQ) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = 'Q' + (idx + 1) + ' / ' + totalQ;
+      document.getElementById('progressPct').textContent = pct + '%';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
